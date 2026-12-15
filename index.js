@@ -77,4 +77,21 @@ client.once("ready", () => {
   console.log(`Discord bot connected as ${client.user.tag}`);
 });
 
-client.login(BOT_TOKEN);
+client.on("error", (error) => {
+  console.error("Discord client error:", error);
+});
+
+client.on("shardError", (error) => {
+  console.error("Discord shard error:", error);
+});
+
+client.on("shardReady", (id) => {
+  console.log(`Discord shard ${id} is ready`);
+});
+
+console.log("Starting Discord bot login...");
+
+client.login(BOT_TOKEN).catch((error) => {
+  console.error("Discord login failed:", error);
+  process.exit(1);
+});

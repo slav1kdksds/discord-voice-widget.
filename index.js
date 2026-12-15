@@ -88,7 +88,21 @@ client.on("shardError", (error) => {
 client.on("shardReady", (id) => {
   console.log(`Discord shard ${id} is ready`);
 });
+client.on("debug", (message) => {
+  console.log("Discord debug:", message);
+});
 
+client.on("warn", (message) => {
+  console.log("Discord warning:", message);
+});
+
+client.on("shardDisconnect", (event, id) => {
+  console.log("Discord disconnected:", id, event.code);
+});
+
+client.on("shardReconnecting", (id) => {
+  console.log("Discord reconnecting:", id);
+});
 console.log("Starting Discord bot login...");
 
 client.login(BOT_TOKEN).catch((error) => {
